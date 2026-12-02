@@ -127,7 +127,6 @@ jobs:
           name: order render to rebuild application
           command: curl $RENDER_DEPLOY_HOOK_URL
   healthcheck:
-  healthcheck:
     docker:
       - image: cimg/base:stable
     steps:
