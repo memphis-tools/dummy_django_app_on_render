@@ -128,8 +128,20 @@ def main():
         f"<cite>— {name}, critique télé pour <strong>{newspaper}</strong></cite>"
     )
     html, n2 = re.subn(r"<cite>.*?</cite>", new_cite, html, count=1, flags=re.DOTALL)
-    if n1 != 1 or n2 != 1:
-        print("Could not locate blockquote/cite in template", file=sys.stderr)
+    new_head = (
+        '<div class="home-elements-head">\n'
+        f"                {summary}\n"
+        "            </div>"
+    )
+    html, n3 = re.subn(
+        r'<div class="home-elements-head">.*?</div>',
+        new_head,
+        html,
+        count=1,
+        flags=re.DOTALL,
+    )
+    if n1 != 1 or n2 != 1 or n3 != 1:
+        print("Could not locate blockquote/cite/home-elements-head in template", file=sys.stderr)
         return 1
 
     with open(TEMPLATE, "w", encoding="utf-8") as f:
